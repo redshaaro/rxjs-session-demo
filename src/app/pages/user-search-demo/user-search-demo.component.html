@@ -1,0 +1,36 @@
+<section class="demo panel">
+  <div class="panel-head">
+    <h1>Live search</h1>
+    <p class="hint">
+      The search box drives <code>valueChanges</code>. We use <code>debounceTime</code> (pause before acting),
+      <code>distinctUntilChanged</code> (ignore repeats), and <code>switchMap</code> over <code>HttpClient</code> so
+      the previous in-flight request is cancelled when a newer search runs. See comments in the component file, plus
+      the commented <code>fetch</code> sketch at the top.
+    </p>
+  </div>
+
+  <label class="search">
+    <span class="search-label">Search users</span>
+    <input type="search" [formControl]="searchControl" placeholder="Name, username, or email" />
+  </label>
+
+  @if (isLoadingUsers()) {
+    <p class="status shimmer">Loading…</p>
+  }
+  @if (usersError(); as err) {
+    <p class="error" role="alert">{{ err }}</p>
+  }
+
+  <ul class="results">
+    @for (user of filteredUsers(); track user.id) {
+      <li class="user-row">
+        <span class="name">{{ user.name }}</span>
+        <span class="meta">{{ user.username }} · {{ user.email }}</span>
+      </li>
+    } @empty {
+      @if (!isLoadingUsers() && !usersError()) {
+        <li class="empty">No matches.</li>
+      }
+    }
+  </ul>
+</section>

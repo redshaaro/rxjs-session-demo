@@ -1,0 +1,31 @@
+<section class="home panel">
+  <div class="hero">
+    <p class="eyebrow">RxJS × Angular</p>
+    <h1>Intro demos</h1>
+    <p class="lead">
+      Three small screens: HTTP with RxJS operators, a reactive form that streams <code>valueChanges</code> /
+      <code>statusChanges</code>, and live search with <code>debounceTime</code>, <code>distinctUntilChanged</code>,
+      and <code>switchMap</code> over HTTP (cancels stale requests).
+    </p>
+  </div>
+  <ul class="cards">
+    <li>
+      <a routerLink="/data" class="card-link">
+        <span class="card-title">HTTP on load</span>
+        <span class="card-desc">Fetch posts when the route opens — no form.</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/form" class="card-link">
+        <span class="card-title">Simple form</span>
+        <span class="card-desc">Two fields; submit only logs values.</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/search" class="card-link">
+        <span class="card-title">Live search</span>
+        <span class="card-desc">JSONPlaceholder users + debounced filter.</span>
+      </a>
+    </li>
+  </ul>
+</section>

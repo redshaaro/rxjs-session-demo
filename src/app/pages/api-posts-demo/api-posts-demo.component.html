@@ -1,0 +1,30 @@
+<section class="demo panel">
+  <div class="panel-head">
+    <h1>HTTP on load</h1>
+    <p class="hint">
+      Opens <code>GET /posts?_limit=12</code> on load. The component uses <code>catchError</code>,
+      <code>finalize</code>, and <code>takeUntilDestroyed</code> on the HTTP observable.
+    </p>
+  </div>
+
+  @if (isLoading()) {
+    <p class="status shimmer">Loading posts…</p>
+  }
+  @if (errorMessage(); as err) {
+    <p class="error" role="alert">{{ err }}</p>
+  }
+
+  <ul class="post-list">
+    @for (post of posts(); track post.id) {
+      <li class="post-card">
+        <span class="post-id">#{{ post.id }}</span>
+        <h2 class="post-title">{{ post.title }}</h2>
+        <p class="post-body">{{ post.body }}</p>
+      </li>
+    } @empty {
+      @if (!isLoading() && !errorMessage()) {
+        <li class="empty">No posts.</li>
+      }
+    }
+  </ul>
+</section>

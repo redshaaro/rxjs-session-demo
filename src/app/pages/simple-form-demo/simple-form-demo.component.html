@@ -1,0 +1,29 @@
+<section class="demo panel">
+  <div class="panel-head">
+    <h1>Simple form</h1>
+    <p class="hint">
+      Open the browser console: <code>valueChanges</code> and <code>statusChanges</code> log as you type; the
+      <strong>topic</strong> field logs separately. Submit still uses a plain <code>onSubmit</code> handler.
+    </p>
+  </div>
+
+  <form [formGroup]="demoForm" (ngSubmit)="onSubmit()" class="form" novalidate>
+    <label>
+      Topic
+      <input type="text" formControlName="topic" placeholder="Session title" autocomplete="off" />
+    </label>
+    @if (demoForm.controls.topic.invalid && demoForm.controls.topic.touched) {
+      <p class="field-error">Topic is required.</p>
+    }
+
+    <label>
+      Note
+      <textarea formControlName="note" rows="3" placeholder="Short note"></textarea>
+    </label>
+    @if (demoForm.controls.note.invalid && demoForm.controls.note.touched) {
+      <p class="field-error">Note is required.</p>
+    }
+
+    <button type="submit" class="btn-primary">Submit (log)</button>
+  </form>
+</section>
